@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --verde-oscuro: #174c3b;
+    --verde: #2f8f68;
+    --verde-claro: #dff3e8;
+    --menta: #f2fbf6;
+    --texto: #244238;
+    --blanco: #ffffff;
+    --sombra: 0 18px 45px rgba(23, 76, 59, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #e6f7ed 0%, #f8fcf9 55%, #d8efe2 100%);
+    color: var(--texto);
+    font-family: 'Nunito', sans-serif;
+}
+
+.contenido {
+    width: min(100%, 540px);
+    overflow: hidden;
+    border: 1px solid rgba(47, 143, 104, 0.14);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: var(--sombra);
+}
+
+.cabeza {
+    padding: 30px 28px 26px;
+    background: var(--verde-oscuro);
+}
+
+.cabeza::before {
+    content: 'Mis tareas';
+    display: block;
+    margin-bottom: 18px;
+    color: var(--blanco);
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+#formulario {
+    display: flex;
+    gap: 10px;
+}
+
+.input-text {
+    min-width: 0;
+    flex: 1;
+    padding: 13px 16px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    outline: none;
+    background: var(--blanco);
+    color: var(--texto);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-text::placeholder {
+    color: #89a99a;
+}
+
+.input-text:focus {
+    border-color: #80d2a5;
+    box-shadow: 0 0 0 4px rgba(128, 210, 165, 0.2);
+}
+
+.boton {
+    padding: 0 19px;
+    border: 0;
+    border-radius: 12px;
+    background: #8bd8ad;
+    color: var(--verde-oscuro);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.boton:hover {
+    background: #a8e7c3;
+    transform: translateY(-1px);
+}
+
+.boton:active {
+    transform: translateY(0);
+}
+
+.cuerpo {
+    min-height: 170px;
+    padding: 12px 28px 24px;
+    background: var(--menta);
+}
+
+.lista-tareas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-tareas li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 16px;
+    border: 1px solid #d5ecdf;
+    border-radius: 14px;
+    background: var(--blanco);
+    box-shadow: 0 5px 14px rgba(23, 76, 59, 0.06);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lista-tareas li:hover {
+    border-color: #9dd9b8;
+    transform: translateX(3px);
+}
+
+.lista-tareas p {
+    flex: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.lista-tareas input[type='checkbox'] {
+    width: 21px;
+    height: 21px;
+    margin: 0;
+    accent-color: var(--verde);
+    cursor: pointer;
+}
+
+.lista-tareas li:has(input[type='checkbox']:checked) p {
+    color: #8aa498;
+    text-decoration: line-through;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .cabeza,
+    .cuerpo {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .cabeza::before {
+        font-size: 1.55rem;
+    }
+
+    .boton {
+        padding: 0 15px;
+    }
+}
